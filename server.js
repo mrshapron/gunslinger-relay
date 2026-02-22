@@ -8,7 +8,7 @@ const rooms = new Map();
 
 // HTTP server with health endpoint
 const httpServer = http.createServer((req, res) => {
-  if (req.url === '/health') {
+  if (req.url === '/' || req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ status: 'ok', rooms: rooms.size }));
   } else {
